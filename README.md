@@ -22,8 +22,10 @@ and how much better is a model than a simple baseline?
 ```
 hamburg-energy/
 ├── data/raw/        # raw downloaded data
+├── ingest.py        # fetches all weeks since 2023 from SMARD and saves them as CSV
 ├── test_smard.py    # first connection test to SMARD
 ├── fetch_week.py    # fetches one week of hourly data into a pandas DataFrame
+├── requirements.txt # libraries needed
 └── README.md
 ```
 
@@ -31,16 +33,20 @@ hamburg-energy/
 ```
 python3 -m venv .venv
 source .venv/bin/activate
-pip install requests pandas
-python fetch_week.py
+pip install -r requirements.txt
+python ingest.py
 ```
 
 ## Status
 - [x] Project setup and question
 - [x] Electricity data source confirmed (SMARD, 50Hertz, hourly)
 - [x] Fetch one week of data into a DataFrame
-- [ ] Fetch all weeks from 2023 and save to `data/raw/`
+- [x] Fetch all weeks from 2023 and save to `data/raw/`
 - [ ] Add weather data
 - [ ] Clean and store data
 - [ ] Explore (charts)
 - [ ] Features, baseline and model
+
+## Findings so far
+- ~3 years of hourly data (34,272 hours) fetched; the only missing values are future hours, so the historical data has no gaps
+- Within a single week, the busiest hour used about 85% more electricity than the quietest hour
