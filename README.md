@@ -42,7 +42,7 @@ python ingest.py
 - [x] Electricity data source confirmed (SMARD, 50Hertz, hourly)
 - [x] Fetch one week of data into a DataFrame
 - [x] Fetch all weeks from 2023 and save to `data/raw/`
-- [ ] Add weather data
+- [x] Add weather data
 - [ ] Clean and store data
 - [ ] Explore (charts)
 - [ ] Features, baseline and model
