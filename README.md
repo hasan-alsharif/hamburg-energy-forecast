@@ -12,7 +12,7 @@ and how much better is a model than a simple baseline?
   - Resolution: hourly, available from December 2014
   - Access: fetched automatically via SMARD's chart data endpoints (no manual download)
   - Licence: CC BY 4.0
-- **Weather:** Open-Meteo Historical Weather API (to be added)
+- **Weather:** Open-Meteo Historical Weather API (- **Weather:** [Open-Meteo](https://open-meteo.com) Historical API, hourly temperature for Hamburg (53.55, 9.99))
 
 ## Planned period
 - 2023-01-01 until today
@@ -23,6 +23,8 @@ and how much better is a model than a simple baseline?
 hamburg-energy/
 ├── data/raw/        # raw downloaded data
 ├── ingest.py        # fetches all weeks since 2023 from SMARD and saves them as CSV
+├── ingest_weather.py # fetches hourly Hamburg temperature from Open-Meteo
+├── clean.py          # drops missing hours, merges demand + weather on Berlin time, checks
 ├── test_smard.py    # first connection test to SMARD
 ├── fetch_week.py    # fetches one week of hourly data into a pandas DataFrame
 ├── requirements.txt # libraries needed
@@ -43,10 +45,13 @@ python ingest.py
 - [x] Fetch one week of data into a DataFrame
 - [x] Fetch all weeks from 2023 and save to `data/raw/`
 - [x] Add weather data
-- [ ] Clean and store data
+- [x] Clean store and merge (saving to data/processed/ is next)
 - [ ] Explore (charts)
 - [ ] Features, baseline and model
 
 ## Findings so far
 - ~3 years of hourly data (34,272 hours) fetched; the only missing values are future hours, so the historical data has no gaps
 - Within a single week, the busiest hour used about 85% more electricity than the quietest hour
+- After cleaning: 34,241 hours with both demand and temperature, 0 duplicate times
+- Temperature ranges from -14.2 °C to 36.1 °C; demand from about 6,700 to 17,700 MWh
+- SMARD timestamps are in milliseconds, Open-Meteo's in seconds, so we merge on a shared Berlin-time column instead
