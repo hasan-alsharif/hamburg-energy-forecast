@@ -76,3 +76,5 @@ Average error (MAE) on 2026, which the models never saw in training:
 - Temperature ranges from -14.2 °C to 36.1 °C; demand from about 6,700 to 17,700 MWh
 - SMARD timestamps are in milliseconds, Open-Meteo's in seconds, so we merge on a shared Berlin-time column instead
 
+## What I learned
+- On 1 May 2026 (a public holiday), the baseline guessed too high, because it copied a normal working Friday. Real demand was lower, since people use less electricity on holidays.
