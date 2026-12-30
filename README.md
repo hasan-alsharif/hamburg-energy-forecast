@@ -37,7 +37,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python ingest.py
-```
+python ingest_weather.py
+python clean.py
+python baseline.py
+python features.py
+python model.py
 
 ## Status
 - [x] Project setup and question
@@ -45,11 +49,11 @@ python ingest.py
 - [x] Fetch one week of data into a DataFrame
 - [x] Fetch all weeks from 2023 and save to `data/raw/`
 - [x] Add weather data
-- [x] Clean store and merge (saving to data/processed/ is next)
-- [ ] Explore (charts)
-- [ ] Features, baseline and model
+- [x] Clean, merge and save to `data/processed/`
+- [x] Explore (charts)
+- [x] Features, baseline and model
 
-## Findings so far
+## Findings about the data
 - ~3 years of hourly data (34,272 hours) fetched; the only missing values are future hours, so the historical data has no gaps
 - Within a single week, the busiest hour used about 85% more electricity than the quietest hour
 - After cleaning: 34,241 hours with both demand and temperature, 0 duplicate times

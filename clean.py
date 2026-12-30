@@ -1,4 +1,5 @@
-import pandas as pd
+import pandas as pd 
+import os
 
 electricity = pd.read_csv("data/raw/consumption_50hertz.csv")
 weather = pd.read_csv("data/raw/weather_hamburg.csv")
@@ -32,3 +33,7 @@ print(data.head())
 # Part 5: sanity checks
 print("Duplicate times:", data["time"].duplicated().sum())
 print(data.describe())
+
+os.makedirs("data/processed", exist_ok=True)
+data.to_csv("data/processed/dataset.csv", index=False)
+print("Saved rows:", len(data))
