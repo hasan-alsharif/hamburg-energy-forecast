@@ -52,6 +52,7 @@ Average error (MAE) on 2026, which the models never saw in training:
 | Baseline: same hour last week | 950 | - |
 | Linear regression | 860 | 9% |
 | Gradient boosted trees | 692 | 27% |
+
 ![Scores](charts/scores.png)
 ![One week in 2026](charts/week.png)
 
